@@ -1,5 +1,8 @@
 import { NextResponse } from "next/server";
-import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import {
+  handleUpload,
+  type HandleUploadBody,
+} from "@vercel/blob/client";
 import { isAdmin } from "@/lib/auth";
 
 const BLOB_TOKEN =
@@ -22,7 +25,8 @@ export async function POST(request: Request) {
   }
 
   try {
-    const body = (await request.json()) as HandleUploadBody;
+    const body =
+      (await request.json()) as HandleUploadBody;
 
     const result = await handleUpload({
       token: BLOB_TOKEN,
@@ -55,28 +59,25 @@ export async function POST(request: Request) {
           pathname: `portfolio/${kind}/${Date.now()}-${safeName}`,
 
           allowedContentTypes: [
-            // Videos
             "video/mp4",
             "video/webm",
             "video/quicktime",
 
-            // Models / files
             "application/octet-stream",
             "application/zip",
             "application/x-zip-compressed",
             "application/json",
             "text/plain",
 
-            // Images
             "image/jpeg",
             "image/png",
             "image/webp",
 
-            // Documents
             "application/pdf",
           ],
 
-          maximumSizeInBytes: 500 * 1024 * 1024,
+          maximumSizeInBytes:
+            500 * 1024 * 1024,
 
           tokenPayload: JSON.stringify({
             kind,
@@ -94,7 +95,10 @@ export async function POST(request: Request) {
 
     return NextResponse.json(result);
   } catch (error) {
-    console.error("Portfolio upload error:", error);
+    console.error(
+      "Portfolio upload error:",
+      error
+    );
 
     return NextResponse.json(
       {

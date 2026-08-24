@@ -1,5 +1,6 @@
 import "server-only";
-import { list, put } from "@vercel/blob";
+
+import { get, list, put } from "@vercel/blob";
 import fs from "node:fs/promises";
 import path from "node:path";
 import type { Content } from "./types";
@@ -11,12 +12,21 @@ const BLOB_TOKEN =
   process.env.PORTFOLIO_READ_WRITE_TOKEN;
 
 async function localDefault(): Promise<Content> {
-  const file = path.join(process.cwd(), "data", "content.default.json");
-  return JSON.parse(await fs.readFile(file, "utf8")) as Content;
+  const file = path.join(
+    process.cwd(),
+    "data",
+    "content.default.json"
+  );
+
+  return JSON.parse(
+    await fs.readFile(file, "utf8")
+  ) as Content;
 }
 
 export async function getContent(): Promise<Content> {
-  if (!BLOB_TOKEN) return localDefault();
+  if (!BLOB_TOKEN) {
+    return localDefault();
+  }
 
   try {
     const result = await list({
@@ -26,17 +36,28 @@ export async function getContent(): Promise<Content> {
     });
 
     const exact =
-      result.blobs.find((b) => b.pathname === BLOB_PATH) ??
-      result.blobs[0];
+      result.blobs.find(
+        (b) => b.pathname === BLOB_PATH
+      ) ?? result.blobs[0];
 
-    if (!exact) return localDefault();
+    if (!exact) {
+      return localDefault();
+    }
 
-    const response = await fetch(exact.url, { cache: "no-store" });
+    const blob = await get(exact.pathname, {
+      access: "private",
+      token: BLOB_TOKEN,
+    });
 
-    if (!response.ok) return localDefault();
+    if (!blob) {
+      return localDefault();
+    }
 
-    return (await response.json()) as Content;
-  } catch {
+    const text = await new Response(blob.stream).text();
+
+    return JSON.parse(text) as Content;
+  } catch (error) {
+    console.error("Failed to load content from Blob:", error);
     return localDefault();
   }
 }
@@ -50,8 +71,9 @@ export async function saveContent(content: Content) {
     BLOB_PATH,
     JSON.stringify(content, null, 2),
     {
-      access: "public",
+      access: "private",
       addRandomSuffix: false,
+      allowOverwrite: true,
       contentType: "application/json; charset=utf-8",
       token: BLOB_TOKEN,
     }
