@@ -17,7 +17,9 @@ export default function AdminPanel() {
   const [password, setPassword] = useState("");
   const [content, setContent] = useState<Content | null>(null);
   const [status, setStatus] = useState("");
-  const [uploadKind, setUploadKind] = useState<"video"|"model">("video");
+  const [uploadKind, setUploadKind] = useState<
+  "video" | "model" | "resume" | "recommendation"
+>("video");
   const [uploadUrl, setUploadUrl] = useState("");
 
   useEffect(() => {
@@ -39,16 +41,48 @@ export default function AdminPanel() {
   }
 
   async function upload(file: File) {
-    setStatus("Uploading...");
+  setStatus("Uploading...");
+
+  try {
     const { upload } = await import("@vercel/blob/client");
+
     const result = await upload(file.name, file, {
       access: "public",
       handleUploadUrl: "/api/upload",
-      clientPayload: JSON.stringify({kind: uploadKind})
+      clientPayload: JSON.stringify({
+        kind: uploadKind,
+      }),
     });
+
     setUploadUrl(result.url);
-    setStatus("Upload complete. Copy the URL into a project video/model field.");
+
+    // Automatically connect uploaded documents
+    // to the correct portfolio field.
+    if (uploadKind === "resume") {
+      update((c) => {
+        c.contact.resumeUrl = result.url;
+      });
+
+      setStatus("CV uploaded and connected to Download Resume.");
+    } else if (uploadKind === "recommendation") {
+      update((c) => {
+        c.contact.recommendationUrl = result.url;
+      });
+
+      setStatus("Recommendation letter uploaded and connected.");
+    } else {
+      setStatus(
+        "Upload complete. Copy the URL into the matching project field."
+      );
+    }
+  } catch (error) {
+    setStatus(
+      error instanceof Error
+        ? error.message
+        : "Upload failed."
+    );
   }
+}
 
   if (!logged) return (
     <main className="admin-login">
@@ -191,11 +225,37 @@ export default function AdminPanel() {
           <h2>Upload Media / Models</h2>
           <p className="admin-note">Upload portfolio demo videos or model files to Vercel Blob. After upload, copy the returned URL into the matching project field above.</p>
           <div className="upload-row">
-            <select value={uploadKind} onChange={e=>setUploadKind(e.target.value as "video"|"model")}>
-              <option value="video">Video</option>
-              <option value="model">Model</option>
-            </select>
-            <input type="file" accept={uploadKind==="video" ? "video/*" : ".onnx,.pt,.pth,.safetensors,.bin,.joblib,.pkl,.zip,.json"} onChange={e=>{const f=e.target.files?.[0]; if(f) upload(f)}}/>
+            <select
+  value={uploadKind}
+  onChange={(e) =>
+    setUploadKind(
+      e.target.value as
+        | "video"
+        | "model"
+        | "resume"
+        | "recommendation"
+    )
+  }
+>
+  <option value="video">Video</option>
+  <option value="model">Model</option>
+  <option value="resume">CV / Resume</option>
+  <option value="recommendation">Recommendation Letter</option>
+</select>
+            <input
+  type="file"
+  accept={
+    uploadKind === "video"
+      ? "video/*"
+      : uploadKind === "model"
+        ? ".onnx,.pt,.pth,.safetensors,.bin,.joblib,.pkl,.zip,.json"
+        : "application/pdf"
+  }
+  onChange={e => {
+    const f = e.target.files?.[0];
+    if (f) upload(f);
+  }}
+/>
           </div>
           {uploadUrl && <div className="uploaded-url"><strong>Uploaded URL</strong><input readOnly value={uploadUrl}/></div>}
           <p className="admin-note">Maximum upload size in this starter: 500 MB. Large uploads use Vercel Blob client uploads instead of sending the file through a Vercel Function.</p>

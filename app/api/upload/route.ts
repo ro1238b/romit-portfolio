@@ -13,23 +13,52 @@ export async function POST(request: Request) {
     const result = await handleUpload({
       body,
       request,
+
       onBeforeGenerateToken: async (pathname, clientPayload) => {
         const payload = clientPayload ? JSON.parse(clientPayload) : {};
-        const kind = payload.kind === "model" ? "models" : "videos";
+
+        const kind =
+          payload.kind === "model"
+            ? "models"
+            : payload.kind === "resume"
+              ? "resume"
+              : payload.kind === "recommendation"
+                ? "recommendation"
+                : "videos";
+
         const safeName = pathname.replace(/[^a-zA-Z0-9._-]/g, "-");
 
         return {
           pathname: `portfolio/${kind}/${Date.now()}-${safeName}`,
+
           allowedContentTypes: [
-            "video/mp4", "video/webm", "video/quicktime",
+            // Videos
+            "video/mp4",
+            "video/webm",
+            "video/quicktime",
+
+            // Models / other files
             "application/octet-stream",
-            "application/zip", "application/x-zip-compressed",
-            "application/json", "text/plain", "image/jpeg", "image/png", "image/webp", "application/pdf", "application/zip"
+            "application/zip",
+            "application/x-zip-compressed",
+            "application/json",
+            "text/plain",
+
+            // Images
+            "image/jpeg",
+            "image/png",
+            "image/webp",
+
+            // Documents
+            "application/pdf",
           ],
+
           maximumSizeInBytes: 500 * 1024 * 1024,
+
           tokenPayload: JSON.stringify({ kind }),
         };
       },
+
       onUploadCompleted: async ({ blob }) => {
         console.log("Portfolio upload completed:", blob.url);
       },
@@ -38,7 +67,12 @@ export async function POST(request: Request) {
     return NextResponse.json(result);
   } catch (error) {
     return NextResponse.json(
-      { error: error instanceof Error ? error.message : "Upload failed" },
+      {
+        error:
+          error instanceof Error
+            ? error.message
+            : "Upload failed",
+      },
       { status: 400 }
     );
   }
