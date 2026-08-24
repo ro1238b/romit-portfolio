@@ -1,4 +1,4 @@
- "use client";
+"use client";
 
 import { useEffect, useState } from "react";
 import type { Content } from "@/lib/types";
@@ -149,7 +149,7 @@ export default function AdminPanel() {
                 <div className="admin-project" key={p.name}>
                   <h3>{p.name}</h3>
                   <Field label="Project name" value={p.name} onChange={v=>update(c=>c.experience[ei].projects[pi].name=v)}/>
-                  <Field label="Bullets (one per line)" value={p.highlights.join("\n")} multiline onChange={v=>update(c=>c.experience[ei].projects[pi].highlights=v.split("\n").filter(Boolean))}/>
+                  <Field label="Bullets (one per line)" value={(p.highlights || p.bullets || []).join("\n")} multiline onChange={v=>update(c=>{ const points=v.split("\n").filter(Boolean); if (c.experience[ei].projects[pi].bullets) c.experience[ei].projects[pi].bullets=points; else c.experience[ei].projects[pi].highlights=points; })}/>
                   <Field label="Tech (comma separated)" value={p.tech.join(", ")} onChange={v=>update(c=>c.experience[ei].projects[pi].tech=v.split(",").map(x=>x.trim()).filter(Boolean))}/>
                   <Field label="Video URL" value={p.videoUrl || ""} onChange={v=>update(c=>c.experience[ei].projects[pi].videoUrl=v)}/>
                   <Field label="Model URL" value={p.modelUrl || ""} onChange={v=>update(c=>c.experience[ei].projects[pi].modelUrl=v)}/>
@@ -177,7 +177,7 @@ export default function AdminPanel() {
               <Field label="Name" value={p.name} onChange={v=>update(c=>c.projects[pi].name=v)}/>
               <Field label="Category" value={p.category || ""} onChange={v=>update(c=>c.projects[pi].category=v)}/>
               <Field label="Description" value={p.description || ""} multiline onChange={v=>update(c=>c.projects[pi].description=v)}/>
-              <Field label="Highlights (one per line)" value={p.highlights.join("\n")} multiline onChange={v=>update(c=>c.projects[pi].highlights=v.split("\n").filter(Boolean))}/>
+              <Field label="Highlights (one per line)" value={(p.highlights || p.bullets || []).join("\n")} multiline onChange={v=>update(c=>{ const points=v.split("\n").filter(Boolean); if (c.projects[pi].bullets) c.projects[pi].bullets=points; else c.projects[pi].highlights=points; })}/>
               <Field label="Tech (comma separated)" value={p.tech.join(", ")} onChange={v=>update(c=>c.projects[pi].tech=v.split(",").map(x=>x.trim()).filter(Boolean))}/>
               <Field label="Live Demo URL" value={p.liveUrl || ""} onChange={v=>update(c=>c.projects[pi].liveUrl=v)}/>
               <Field label="GitHub URL" value={p.githubUrl || ""} onChange={v=>update(c=>c.projects[pi].githubUrl=v)}/>
