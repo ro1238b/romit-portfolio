@@ -1,0 +1,316 @@
+{
+  "labels": {
+    "about": "ABOUT ME",
+    "skills": "SKILLS",
+    "education": "EDUCATION",
+    "projects": "PROJECTS",
+    "interest": "AREA OF INTEREST",
+    "experience": "WORK EXPERIENCE",
+    "recommendation": "RECOMMENDATION",
+    "story": "MY STORY"
+  },
+  "story": "From Computer Science to Data Science, Machine Learning and AI \u2014 my journey has been about understanding technology deeply and turning ideas into useful systems.",
+  "hero": {
+    "tagline": "Building Intelligent Solutions that create Impact",
+    "greeting": "Hi, I\u2019m Romit",
+    "role": "Associate Software Engineer",
+    "photo": "/profile.png"
+  },
+  "about": {
+    "title": "ABOUT ME",
+    "quote": "\"After humans, the most important and valuable thing in this world is data.\"",
+    "paragraphs": [
+      "That was one of the first things I heard in my early classes, and it fundamentally transformed the way I thought about data. I was also taught something that has stuck with me: before you begin dealing with data, you should be able to visualise it in your head \u2013 comprehend where the values are, how they are related, and what story they may be attempting to tell.",
+      "That concept became more than a lesson for me. It influenced the way I approached technology.",
+      "I am intrigued by how numbers, words, and images may reveal hidden patterns and possibilities when seen correctly. From Data Science and Machine Learning to GenAI, RAG, LLMs, AI Agents, and Computer Vision, I adore transforming complex data into useful solutions."
+    ]
+  },
+  "skills": {
+    "title": "SKILLS",
+    "groups": [
+      {
+        "name": "Generative AI & LLMs",
+        "items": [
+          "LangChain",
+          "LangGraph",
+          "RAG",
+          "Hugging Face",
+          "Agentic AI",
+          "RAG Evaluation",
+          "OLLAMA",
+          "PyDantic",
+          "Prompting",
+          "FAISS"
+        ]
+      },
+      {
+        "name": "ML & DL",
+        "items": [
+          "Pandas",
+          "NumPy",
+          "XGBoost",
+          "PyTorch",
+          "Keras",
+          "SentencePiece",
+          "OpenCV",
+          "scikit-learn",
+          "TensorFlow",
+          "Prophet",
+          "RNN",
+          "LSTM",
+          "CNN",
+          "Transformer",
+          "Self-Supervised / Contrastive Learning"
+        ]
+      },
+      {
+        "name": "Database Tools",
+        "items": [
+          "SQL",
+          "PostgreSQL",
+          "SQLAlchemy",
+          "Oracle PL/SQL",
+          "MySQL",
+          "Qdrant",
+          "SQLite"
+        ]
+      },
+      {
+        "name": "Programming Languages",
+        "items": [
+          "Python",
+          "R",
+          "JAVA"
+        ]
+      },
+      {
+        "name": "Cloud & ML-Ops",
+        "items": [
+          "MLflow",
+          "FAST API",
+          "Git (CI/CD pipeline)",
+          "DOCKER",
+          "Uvicorn",
+          "ONNX"
+        ]
+      },
+      {
+        "name": "Data Visualization",
+        "items": [
+          "Matplotlib",
+          "Seaborn",
+          "Tableau",
+          "Plotly",
+          "Streamlit",
+          "Power BI"
+        ]
+      }
+    ]
+  },
+  "experience": [
+    {
+      "company": "RetechPrime Technology Solutions",
+      "location": "KOLKATA, INDIA",
+      "dates": "JUL 2026 - Present",
+      "role": "Associate Software Engineer",
+      "projects": [
+        {
+          "name": "AI Library Assistant",
+          "bullets": [
+            "Built a RAG-based AI Library Assistant for intelligent book search and contextual question answering across large collections of library documents.",
+            "Developed the document-to-retrieval pipeline using PDF processing, metadata extraction, chunking, SentenceTransformers embeddings, and Qdrant vector search.",
+            "Integrated LLM-powered responses and personalized book recommendations, enabling users to discover relevant books and retrieve information through natural-language queries."
+          ],
+          "tech": [
+            "Python",
+            "RAG",
+            "LLMs",
+            "SentenceTransformers",
+            "Qdrant",
+            "Vector Search",
+            "FastAPI",
+            "PDF Processing",
+            "Node JS",
+            "GitHub"
+          ],
+          "videoUrl": "",
+          "modelUrl": ""
+        }
+      ]
+    },
+    {
+      "company": "Global Counter Trafficking Group",
+      "location": "SYDNEY NSW 2000, AUSTRALIA",
+      "dates": "JAN 2026 - JUN 2026",
+      "role": "AI/ML Intern",
+      "projects": [
+        {
+          "name": "Logo Detection",
+          "bullets": [
+            "Fine-tuned RF-DETR with DINOv2 backbone for real-time logo detection, achieving 72% mAP@50 and 61% mAP@50:95 with 45ms GPU inference latency via transfer learning on limited labeled data."
+          ],
+          "tech": [
+            "RF-DETR",
+            "DINOv2",
+            "Transfer Learning",
+            "Computer Vision"
+          ],
+          "videoUrl": "",
+          "modelUrl": ""
+        },
+        {
+          "name": "Model Reasoning",
+          "bullets": [
+            "Architected a DeepSeek-R1-inspired RL pipeline to inject self-correction capabilities into a 7B math model. Engineered a GRPO reward-penalty environment to drive emergent reasoning without human annotation."
+          ],
+          "tech": [
+            "Reinforcement Learning",
+            "GRPO",
+            "7B Math Model",
+            "Self-Correction"
+          ],
+          "videoUrl": "",
+          "modelUrl": ""
+        },
+        {
+          "name": "Forensic OCR",
+          "bullets": [
+            "Deployed production OCR pipeline (FastAPI + Docker) on digital forensic evidence achieving 90% extraction accuracy and reducing manual review time to analyse."
+          ],
+          "tech": [
+            "OCR",
+            "FastAPI",
+            "Docker",
+            "Digital Forensics"
+          ],
+          "videoUrl": "",
+          "modelUrl": ""
+        }
+      ]
+    },
+    {
+      "company": "CodeSoft India",
+      "location": "KOLKATA, INDIA",
+      "dates": "JUL 2024 - AUG 2024",
+      "role": "Data Science Intern",
+      "projects": [
+        {
+          "name": "Data Science & Diffusion Models",
+          "bullets": [
+            "Cleaned and preprocessed large-scale Data.",
+            "Developed analytical models and visualizations tools for understanding pattern in data.",
+            "Developed and evaluated Diffusion Models, analyzing model scores and performance to identify the most suitable approach for specific use cases."
+          ],
+          "tech": [
+            "Python",
+            "Data Analysis",
+            "Visualization",
+            "Diffusion Models"
+          ],
+          "videoUrl": "",
+          "modelUrl": ""
+        }
+      ]
+    }
+  ],
+  "education": [
+    {
+      "degree": "MS, Data Science",
+      "dates": "SEP 2024 - JUL 2026",
+      "institution": "Ramakrishna Mission Residential College, Narandrapur",
+      "description": "My M.Sc. program has given me a solid foundation in Data Science, Machine Learning, Statistics, Artificial Intelligence, and advanced computational methodologies. Throughout the program, I worked on topics ranging from Python, Probability & Statistics, Mathematics, Machine Learning, Advanced ML, Optimisation, Time-Series Forecasting, and Data Structures to more advanced topics like Generative AI, Image Processing, Big Data & Cloud Computing, Bayesian Computation, Risk Modeling, Survival Analysis, Clinical Trials, and Secure AI.",
+      "extra": "The curriculum also provided me with opportunities to apply my knowledge through seminars, internships, and a final Grand Viva, which helped me combine theoretical concepts with real problem-solving.",
+      "keyAreas": [
+        "Machine Learning",
+        "Generative AI",
+        "Statistics",
+        "Time Series",
+        "Risk Modeling",
+        "Computer Vision",
+        "Big Data",
+        "Cloud Computing",
+        "Secure AI",
+        "Data Structures & Algorithms"
+      ]
+    },
+    {
+      "degree": "BS, Computer Science",
+      "dates": "AUG 2020 - JUL 2023",
+      "institution": "University of Calcutta",
+      "description": "My undergraduate studies provided a solid foundation in computer science and software development, including programming, data structures, algorithms, computer architecture, operating systems, databases, networking, and software engineering. Along with essential computing ideas, I studied Digital Image Processing, Computational Intelligence, Computer Graphics, Information Security, and Web Technologies, gaining practical experience through programming labs and projects.",
+      "extra": "During my M.Sc., I built on this basis to pursue Data Science, Machine Learning, and AI.",
+      "keyAreas": [
+        "Programming & Software Development",
+        "Data Structures & Algorithms",
+        "Database Management",
+        "Operating Systems",
+        "Computer Networks",
+        "Computer Architecture",
+        "Web Technologies",
+        "Computer Graphics",
+        "Digital Image Processing",
+        "Computational Intelligence",
+        "Information Security",
+        "Software Engineering"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "name": "AI Library Assistant",
+      "category": "RAG",
+      "description": "RAG-based intelligent library search for books, subjects, authors, and document content.",
+      "highlights": [
+        "RAG-based intelligent library search for books, subjects, authors, and document content.",
+        "PDF ingestion pipeline with document extraction, metadata processing, chunking, and embedding generation.",
+        "Semantic search using SentenceTransformers embeddings and Qdrant vector database.",
+        "LLM-powered contextual answers grounded in retrieved library content.",
+        "Book recommendation system designed to suggest relevant books based on user queries and interests.",
+        "Natural-language interaction \u2014 users can ask questions instead of relying on traditional keyword-based library search.",
+        "Built with a focus on scalable retrieval, accurate context selection, and practical AI-assisted discovery."
+      ],
+      "tech": [
+        "Python",
+        "RAG",
+        "LLMs",
+        "SentenceTransformers",
+        "Qdrant",
+        "Vector Search",
+        "FastAPI",
+        "PDF Processing"
+      ],
+      "liveUrl": "",
+      "githubUrl": "",
+      "videoUrl": "",
+      "modelUrl": ""
+    }
+  ],
+  "interests": [
+    {
+      "name": "Computer Vision",
+      "description": "I\u2019m interested in how machines can interpret and understand visual information. I enjoy exploring image-based problems such as image recognition, product identification, visual similarity, and image analysis, and working with models that bridge the gap between visual data and intelligent decisions."
+    },
+    {
+      "name": "Large Language Models & Generative AI",
+      "description": "I\u2019m fascinated by how LLMs can understand, reason over, and generate human-like information. My interest extends to RAG, AI agents, contextual question answering, and building practical applications around LLMs."
+    },
+    {
+      "name": "Problem Solving",
+      "description": "More than any particular technology, I enjoy breaking down complex problems into smaller, logical components and finding efficient, practical solutions. I like understanding why a problem occurs before deciding how to solve it."
+    },
+    {
+      "name": "SQL",
+      "description": "I enjoy working with structured data and using SQL to explore, transform, connect, and extract meaningful information from databases. I\u2019m particularly interested in how good data organization and querying can support better analysis and intelligent applications."
+    }
+  ],
+  "contact": {
+    "title": "Get in Touch",
+    "email": "romitbhattacharjee01@gmail.com",
+    "phone": "6289799905",
+    "github": "",
+    "linkedin": "",
+    "resumeUrl": "",
+    "recommendationUrl": "",
+    "recommendationText": "Recommendation letter available here."
+  }
+}

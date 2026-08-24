@@ -1,0 +1,45 @@
+import { NextResponse } from "next/server";
+import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
+import { isAdmin } from "@/lib/auth";
+
+export async function POST(request: Request) {
+  if (!(await isAdmin())) {
+    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+  }
+
+  const body = (await request.json()) as HandleUploadBody;
+
+  try {
+    const result = await handleUpload({
+      body,
+      request,
+      onBeforeGenerateToken: async (pathname, clientPayload) => {
+        const payload = clientPayload ? JSON.parse(clientPayload) : {};
+        const kind = payload.kind === "model" ? "models" : "videos";
+        const safeName = pathname.replace(/[^a-zA-Z0-9._-]/g, "-");
+
+        return {
+          pathname: `portfolio/${kind}/${Date.now()}-${safeName}`,
+          allowedContentTypes: [
+            "video/mp4", "video/webm", "video/quicktime",
+            "application/octet-stream",
+            "application/zip", "application/x-zip-compressed",
+            "application/json", "text/plain", "image/jpeg", "image/png", "image/webp", "application/pdf", "application/zip"
+          ],
+          maximumSizeInBytes: 500 * 1024 * 1024,
+          tokenPayload: JSON.stringify({ kind }),
+        };
+      },
+      onUploadCompleted: async ({ blob }) => {
+        console.log("Portfolio upload completed:", blob.url);
+      },
+    });
+
+    return NextResponse.json(result);
+  } catch (error) {
+    return NextResponse.json(
+      { error: error instanceof Error ? error.message : "Upload failed" },
+      { status: 400 }
+    );
+  }
+}
