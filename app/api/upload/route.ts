@@ -2,20 +2,40 @@ import { NextResponse } from "next/server";
 import { handleUpload, type HandleUploadBody } from "@vercel/blob/client";
 import { isAdmin } from "@/lib/auth";
 
+const BLOB_TOKEN =
+  process.env.BLOB_READ_WRITE_TOKEN ||
+  process.env.PORTFOLIO_READ_WRITE_TOKEN;
+
 export async function POST(request: Request) {
   if (!(await isAdmin())) {
-    return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    return NextResponse.json(
+      { error: "Unauthorized" },
+      { status: 401 }
+    );
   }
 
-  const body = (await request.json()) as HandleUploadBody;
+  if (!BLOB_TOKEN) {
+    return NextResponse.json(
+      { error: "Blob token is not configured." },
+      { status: 500 }
+    );
+  }
 
   try {
+    const body = (await request.json()) as HandleUploadBody;
+
     const result = await handleUpload({
+      token: BLOB_TOKEN,
       body,
       request,
 
-      onBeforeGenerateToken: async (pathname, clientPayload) => {
-        const payload = clientPayload ? JSON.parse(clientPayload) : {};
+      onBeforeGenerateToken: async (
+        pathname,
+        clientPayload
+      ) => {
+        const payload = clientPayload
+          ? JSON.parse(clientPayload)
+          : {};
 
         const kind =
           payload.kind === "model"
@@ -26,7 +46,10 @@ export async function POST(request: Request) {
                 ? "recommendation"
                 : "videos";
 
-        const safeName = pathname.replace(/[^a-zA-Z0-9._-]/g, "-");
+        const safeName = pathname.replace(
+          /[^a-zA-Z0-9._-]/g,
+          "-"
+        );
 
         return {
           pathname: `portfolio/${kind}/${Date.now()}-${safeName}`,
@@ -37,7 +60,7 @@ export async function POST(request: Request) {
             "video/webm",
             "video/quicktime",
 
-            // Models / other files
+            // Models / files
             "application/octet-stream",
             "application/zip",
             "application/x-zip-compressed",
@@ -55,17 +78,24 @@ export async function POST(request: Request) {
 
           maximumSizeInBytes: 500 * 1024 * 1024,
 
-          tokenPayload: JSON.stringify({ kind }),
+          tokenPayload: JSON.stringify({
+            kind,
+          }),
         };
       },
 
       onUploadCompleted: async ({ blob }) => {
-        console.log("Portfolio upload completed:", blob.url);
+        console.log(
+          "Portfolio upload completed:",
+          blob.url
+        );
       },
     });
 
     return NextResponse.json(result);
   } catch (error) {
+    console.error("Portfolio upload error:", error);
+
     return NextResponse.json(
       {
         error:
