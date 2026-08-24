@@ -47,7 +47,7 @@ export default function AdminPanel() {
     const { upload } = await import("@vercel/blob/client");
 
     const result = await upload(file.name, file, {
-      access: "private",
+      access: "public",
       handleUploadUrl: "/api/upload",
       clientPayload: JSON.stringify({
         kind: uploadKind,

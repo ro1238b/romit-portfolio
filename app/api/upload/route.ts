@@ -5,11 +5,11 @@ import {
 } from "@vercel/blob/client";
 import { isAdmin } from "@/lib/auth";
 
-const BLOB_TOKEN =
-  process.env.BLOB_READ_WRITE_TOKEN ||
-  process.env.PORTFOLIO_READ_WRITE_TOKEN;
+const MEDIA_TOKEN =
+  process.env.user_portfolio_media_READ_WRITE_TOKEN;
 
 export async function POST(request: Request) {
+  // Only admin can generate upload tokens
   if (!(await isAdmin())) {
     return NextResponse.json(
       { error: "Unauthorized" },
@@ -17,9 +17,12 @@ export async function POST(request: Request) {
     );
   }
 
-  if (!BLOB_TOKEN) {
+  if (!MEDIA_TOKEN) {
     return NextResponse.json(
-      { error: "Blob token is not configured." },
+      {
+        error:
+          "Public media Blob token is not configured.",
+      },
       { status: 500 }
     );
   }
@@ -29,7 +32,7 @@ export async function POST(request: Request) {
       (await request.json()) as HandleUploadBody;
 
     const result = await handleUpload({
-      token: BLOB_TOKEN,
+      token: MEDIA_TOKEN,
       body,
       request,
 
@@ -58,21 +61,29 @@ export async function POST(request: Request) {
         return {
           pathname: `portfolio/${kind}/${Date.now()}-${safeName}`,
 
+          // IMPORTANT:
+          // This store is PUBLIC
+          access: "public",
+
           allowedContentTypes: [
+            // Videos
             "video/mp4",
             "video/webm",
             "video/quicktime",
 
+            // Models / archives
             "application/octet-stream",
             "application/zip",
             "application/x-zip-compressed",
             "application/json",
             "text/plain",
 
+            // Images
             "image/jpeg",
             "image/png",
             "image/webp",
 
+            // Documents
             "application/pdf",
           ],
 
@@ -87,7 +98,7 @@ export async function POST(request: Request) {
 
       onUploadCompleted: async ({ blob }) => {
         console.log(
-          "Portfolio upload completed:",
+          "Public portfolio upload completed:",
           blob.url
         );
       },
@@ -96,7 +107,7 @@ export async function POST(request: Request) {
     return NextResponse.json(result);
   } catch (error) {
     console.error(
-      "Portfolio upload error:",
+      "Portfolio media upload error:",
       error
     );
 
