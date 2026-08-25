@@ -12,126 +12,95 @@ function ExternalLink({ href, children }: { href?: string; children: React.React
 
 function ProjectCard({ project }: { project: Project }) {
   const [open, setOpen] = useState(false);
-  const [videoOpen, setVideoOpen] = useState(false);
 
   return (
-    <>
-      <article className="project-card">
-        <div className="project-top">
-          <div>
-            <span className="eyebrow">
-              {project.category || "AI PROJECT"}
-            </span>
+    <article className="project-card">
+      <div className="project-top">
+        <div>
+          <span className="eyebrow">
+            {project.category || "AI PROJECT"}
+          </span>
 
-            <h3>{project.name}</h3>
-          </div>
-
-          <button
-            type="button"
-            className="round-btn"
-            onClick={() => setOpen((prev) => !prev)}
-            aria-label="Toggle project details"
-          >
-            {open ? "−" : "+"}
-          </button>
+          <h3>{project.name}</h3>
         </div>
 
-        <p className="muted">{project.description}</p>
-
-        <div className="chips">
-          {(project.tech || []).map((t) => (
-            <span key={t}>{t}</span>
-          ))}
-        </div>
-
-        {open && (
-          <div className="project-details">
-            {(project.highlights || project.bullets || []).map((h, i) => (
-              <p key={i}>• {h}</p>
-            ))}
-          </div>
-        )}
-
-        {/* PROJECT LINKS */}
-        <div className="project-links">
-          {project.liveUrl && (
-            <a
-              href={project.liveUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              Live Demo ↗
-            </a>
-          )}
-
-          {project.githubUrl && (
-            <a
-              href={project.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              GitHub ↗
-            </a>
-          )}
-
-          {project.videoUrl && (
-            <button
-              type="button"
-              className="text-link video-button"
-              onClick={() => setVideoOpen(true)}
-            >
-              Video ↗
-            </button>
-          )}
-
-          {project.modelUrl && (
-            <a
-              href={project.modelUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="text-link"
-            >
-              Model ↗
-            </a>
-          )}
-        </div>
-      </article>
-
-      {/* VIDEO MODAL */}
-      {videoOpen && project.videoUrl && (
-        <div
-          className="video-modal"
-          onClick={() => setVideoOpen(false)}
+        <button
+          type="button"
+          className="round-btn"
+          onClick={() => setOpen((prev) => !prev)}
+          aria-label="Toggle project details"
         >
-          <div
-            className="video-modal-content"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="video-close"
-              onClick={() => setVideoOpen(false)}
-              aria-label="Close video"
-            >
-              ×
-            </button>
+          {open ? "−" : "+"}
+        </button>
+      </div>
 
-            <video
-              className="portfolio-video"
-              src={project.videoUrl}
-              controls
-              autoPlay
-              playsInline
-              preload="metadata"
-            >
-              Your browser does not support video playback.
-            </video>
-          </div>
+      {/* AUTOMATIC VIDEO PREVIEW */}
+      {project.videoUrl && (
+        <div className="project-video-preview">
+          <video
+            src={project.videoUrl}
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            aria-label={`${project.name} project preview`}
+          />
         </div>
       )}
-    </>
+
+      {/* PROJECT DESCRIPTION */}
+      <p className="muted">{project.description}</p>
+
+      <div className="chips">
+        {(project.tech || []).map((t) => (
+          <span key={t}>{t}</span>
+        ))}
+      </div>
+
+      {open && (
+        <div className="project-details">
+          {(project.highlights || project.bullets || []).map((h, i) => (
+            <p key={i}>• {h}</p>
+          ))}
+        </div>
+      )}
+
+      <div className="project-links">
+        {project.liveUrl && (
+          <a
+            href={project.liveUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-link"
+          >
+            Live Demo ↗
+          </a>
+        )}
+
+        {project.githubUrl && (
+          <a
+            href={project.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-link"
+          >
+            GitHub ↗
+          </a>
+        )}
+
+        {project.modelUrl && (
+          <a
+            href={project.modelUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="text-link"
+          >
+            Model ↗
+          </a>
+        )}
+      </div>
+    </article>
   );
 }
 
