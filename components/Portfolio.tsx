@@ -17,9 +17,9 @@ function ProjectCard({ project }: { project: Project }) {
     <article className="project-card">
       <div className="project-top">
         <div>
-          <span className="eyebrow">
+          {/* <span className="eyebrow">
             {project.category || "AI PROJECT"}
-          </span>
+          </span> */}
 
           <h3>{project.name}</h3>
         </div>
