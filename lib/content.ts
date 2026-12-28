@@ -11,6 +11,47 @@ const BLOB_TOKEN =
   process.env.BLOB_READ_WRITE_TOKEN ||
   process.env.PORTFOLIO_READ_WRITE_TOKEN;
 
+const PROJECT_MIGRATION = "2026-12-ai-project-cards";
+const projectCards: Content["projects"] = [
+  {
+    name: "Multi-Agent Retail Returns Management",
+    category: "Agentic AI · Proof of Concept",
+    description: "A multi-agent prototype for retail returns decision support, coordinating policy checks, visual product verification, fraud risk assessment and refund recommendations.",
+    highlights: [
+      "Designed specialized agents for policy, visual verification, fraud scoring and LLM-assisted decisions.",
+      "Used CLIP embeddings and FAISS retrieval for product-image similarity.",
+      "Combined agent outputs into reviewable recommendations with real-time workflow monitoring."
+    ],
+    tech: ["Python", "Multi-Agent Workflows", "LLMs", "CLIP", "FAISS", "SSE"]
+  },
+  {
+    name: "AI-Powered Invoice Intelligence & EDI Automation",
+    category: "Document Intelligence · AI Workflow",
+    description: "An end-to-end document intelligence workflow for extracting and validating structured invoice information and preparing EDI for downstream retail systems.",
+    highlights: [
+      "Used OCR and vision-language models to extract invoice fields and line items from multi-page documents.",
+      "Implemented asynchronous OCR, extraction and validation workflows with FastAPI, RabbitMQ and MinIO.",
+      "Applied SQL-based business validation, human review and EDI 801 generation for enterprise retail integration."
+    ],
+    tech: ["Python", "PaddleOCR", "LLMs", "FastAPI", "RabbitMQ", "MinIO", "SQL", "Docker", "EDI"]
+  }
+];
+
+// Add the new cards to existing saved content without overwriting its fields.
+// The migration marker is persisted the next time the editor saves content.
+function withProjectCards(content: Content): Content {
+  const current = content as Content & { appliedPortfolioMigrations?: string[] };
+  if (current.appliedPortfolioMigrations?.includes(PROJECT_MIGRATION)) return content;
+  const existingNames = new Set(content.projects.map((p) => p.name.trim().toLowerCase()));
+  const additions = projectCards.filter((p) => !existingNames.has(p.name.trim().toLowerCase()));
+  const migrated: Content & { appliedPortfolioMigrations: string[] } = {
+    ...content,
+    projects: [...content.projects, ...additions],
+    appliedPortfolioMigrations: [...(current.appliedPortfolioMigrations ?? []), PROJECT_MIGRATION]
+  };
+  return migrated;
+}
+
 async function localDefault(): Promise<Content> {
   const file = path.join(
     process.cwd(),
@@ -18,9 +59,9 @@ async function localDefault(): Promise<Content> {
     "content.default.json"
   );
 
-  return JSON.parse(
+  return withProjectCards(JSON.parse(
     await fs.readFile(file, "utf8")
-  ) as Content;
+  ) as Content);
 }
 
 export async function getContent(): Promise<Content> {
@@ -55,7 +96,7 @@ export async function getContent(): Promise<Content> {
 
     const text = await new Response(blob.stream).text();
 
-    return JSON.parse(text) as Content;
+    return withProjectCards(JSON.parse(text) as Content);
   } catch (error) {
     console.error("Failed to load content from Blob:", error);
     return localDefault();
