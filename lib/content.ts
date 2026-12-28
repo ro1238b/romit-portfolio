@@ -19,10 +19,11 @@ const projectCards: Content["projects"] = [
     description: "A multi-agent prototype for retail returns decision support, coordinating policy checks, visual product verification, fraud risk assessment and refund recommendations.",
     highlights: [
       "Designed specialized agents for policy, visual verification, fraud scoring and LLM-assisted decisions.",
-      "Used CLIP embeddings and FAISS retrieval for product-image similarity.",
+      "Used CLIP embeddings and FAISS retrieval for product-image similarity. The linked public demo uses synthetic embedding vectors.",
       "Combined agent outputs into reviewable recommendations with real-time workflow monitoring."
     ],
-    tech: ["Python", "Multi-Agent Workflows", "LLMs", "CLIP", "FAISS", "SSE"]
+    tech: ["Python", "Multi-Agent Workflows", "LLMs", "CLIP", "FAISS", "SSE"],
+    githubUrl: "https://github.com/ro1238b/applied-ai-workflows/blob/main/returns_agent.py"
   },
   {
     name: "AI-Powered Invoice Intelligence & EDI Automation",
@@ -31,9 +32,10 @@ const projectCards: Content["projects"] = [
     highlights: [
       "Used OCR and vision-language models to extract invoice fields and line items from multi-page documents.",
       "Implemented asynchronous OCR, extraction and validation workflows with FastAPI, RabbitMQ and MinIO.",
-      "Applied SQL-based business validation, human review and EDI 801 generation for enterprise retail integration."
+      "Applied SQL-based business validation, human review and EDI 801 generation for enterprise retail integration. The linked public demo uses synthetic OCR-like text and illustrative export."
     ],
-    tech: ["Python", "PaddleOCR", "LLMs", "FastAPI", "RabbitMQ", "MinIO", "SQL", "Docker", "EDI"]
+    tech: ["Python", "PaddleOCR", "LLMs", "FastAPI", "RabbitMQ", "MinIO", "SQL", "Docker", "EDI"],
+    githubUrl: "https://github.com/ro1238b/applied-ai-workflows/blob/main/invoice_workflow.py"
   }
 ];
 
