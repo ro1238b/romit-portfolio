@@ -11,94 +11,39 @@ function ExternalLink({ href, children }: { href?: string; children: React.React
 }
 
 function ProjectCard({ project }: { project: Project }) {
-  const [open, setOpen] = useState(false);
+  const highlights = project.highlights?.length ? project.highlights : (project.bullets || []);
+  const isPublicExample = project.githubUrl?.includes("/applied-ai-workflows/");
+  const hasPublicMaterial = project.liveUrl || project.githubUrl || project.videoUrl || project.modelUrl;
 
   return (
-    <article className="project-card">
+    <article className="project-card" style={{ minWidth: 0, overflowWrap: "anywhere" }}>
       <div className="project-top">
         <div>
-          {/* <span className="eyebrow">
-            {project.category || "AI PROJECT"}
-          </span> */}
-
+          {project.category && <span className="eyebrow">{project.category}</span>}
           <h3>{project.name}</h3>
         </div>
-
-        <button
-          type="button"
-          className="round-btn"
-          onClick={() => setOpen((prev) => !prev)}
-          aria-label="Toggle project details"
-        >
-          {open ? "−" : "+"}
-        </button>
       </div>
-
-      {/* AUTOMATIC VIDEO PREVIEW */}
+      {project.description && <p className="muted">{project.description}</p>}
       {project.videoUrl && (
         <div className="project-video-preview">
-          <video
-            src={project.videoUrl}
-            autoPlay
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            aria-label={`${project.name} project preview`}
-          />
+          <video src={project.videoUrl} controls playsInline preload="metadata" aria-label={project.name + " demonstration video"} />
         </div>
       )}
-
-      {/* PROJECT DESCRIPTION */}
-      <p className="muted">{project.description}</p>
-
-      <div className="chips">
-        {(project.tech || []).map((t) => (
-          <span key={t}>{t}</span>
-        ))}
-      </div>
-
-      {open && (
+      {highlights.length > 0 && (
         <div className="project-details">
-          {(project.highlights || project.bullets || []).map((h, i) => (
-            <p key={i}>• {h}</p>
-          ))}
+          {highlights.map((h, i) => <p key={i}>• {h}</p>)}
         </div>
       )}
-
-      <div className="project-links">
-        {project.liveUrl && (
-          <a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-link"
-          >
-            Live Demo ↗
-          </a>
-        )}
-
-        {project.githubUrl && (
-          <a
-            href={project.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-link"
-          >
-            GitHub ↗
-          </a>
-        )}
-
-        {project.modelUrl && (
-          <a
-            href={project.modelUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="text-link"
-          >
-            Model ↗
-          </a>
-        )}
+      <div className="chips">
+        {(project.tech || []).map((t) => <span key={t}>{t}</span>)}
+      </div>
+      {isPublicExample && <p className="muted">Public runnable example: synthetic data and an independent, simplified implementation.</p>}
+      {!hasPublicMaterial && <p className="muted">Public source or demonstration not currently available.</p>}
+      <div className="project-links" style={{ flexWrap: "wrap" }}>
+        <ExternalLink href={project.liveUrl}>Live demo ↗</ExternalLink>
+        <ExternalLink href={project.githubUrl}>{isPublicExample ? "Runnable source ↗" : "GitHub ↗"}</ExternalLink>
+        <ExternalLink href={project.videoUrl}>Watch demonstration ↗</ExternalLink>
+        <ExternalLink href={project.modelUrl}>Model ↗</ExternalLink>
       </div>
     </article>
   );
@@ -121,7 +66,7 @@ export default function Portfolio({ content }: { content: Content }) {
       <header className="site-header">
         <div className="container nav-wrap">
           <a className="brand" href="#home">RB<span>.</span></a>
-          <button className="mobile-menu" onClick={() => setMenu(!menu)}>☰</button>
+          <button className="mobile-menu" aria-label="Toggle navigation" aria-expanded={menu} onClick={() => setMenu(!menu)}>☰</button>
           <nav className={menu ? "nav open" : "nav"}>
             {navIds.map((id) => (
               <a key={id} href={`#${id}`} onClick={() => setMenu(false)}>
@@ -141,12 +86,12 @@ export default function Portfolio({ content }: { content: Content }) {
             <div className="orbit orbit-one" />
             <div className="orbit orbit-two" />
             <div className="portrait-card">
-              <img src={content.hero.photo} alt="Romit Bhattacharjee" />
+              <img src={content.hero.photo} alt="AI and data intelligence artwork" />
             </div>
           </div>
           <div className="hero-copy">
             {/* <p className="eyebrow">{content.hero.tagline}</p> */}
-            <h1 className="hero-title">
+            <h1 className="hero-title" style={{ whiteSpace: "normal", overflowWrap: "anywhere" }}>
               <span className="hero-greeting">{content.hero.greeting}</span>
               </h1>
             <div className="role">{content.hero.role}</div>
